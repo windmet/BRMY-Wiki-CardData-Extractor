@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import tempfile
 import unittest
@@ -69,6 +70,10 @@ class StoryIndexTests(unittest.TestCase):
         self.assertEqual('campaign', data['Sections'][0]['Kind'])
         self.assertEqual([7, 1], data['Sections'][0]['Key'])
 
+    @unittest.skipUnless(
+        importlib.util.find_spec('bs4') is not None,
+        'optional dependency beautifulsoup4 not installed',
+    )
     def test_build_classification_interlude_rerun_and_dedup(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

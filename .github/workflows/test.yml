@@ -27,6 +27,6 @@ jobs:
       - if: matrix.environment == 'release-compatible'
         run: python -m pip install --no-deps --no-build-isolation -e .
       - if: matrix.environment == 'compatible'
-        run: python -m pip install -e .
+        run: python -m pip install -e ".[story-index]"
       - shell: pwsh
         run: ./scripts/verify.ps1
